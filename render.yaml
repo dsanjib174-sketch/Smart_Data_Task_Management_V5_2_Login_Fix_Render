@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: smart-data-task-management
+    env: node
+    plan: free
+    buildCommand: npm install && npm run db:init && npm run seed
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_NAME
+        value: Smart Data Task Management
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SETUP_KEY
+        value: SETUP2026
+      - key: SUPERADMIN_EMAIL
+        value: admin@smartdata.local
+      - key: SUPERADMIN_PASSWORD
+        value: Admin12345
+      - key: SUPERADMIN_NAME
+        value: Super Admin
+      - key: DATABASE_URL
+        sync: false
